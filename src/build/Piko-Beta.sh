@@ -17,7 +17,7 @@ piko_dl(){
     piko_dl
     # Patch Instagram
     get_patches_key "instagram-piko"
-    get_apk "com.instagram.android" "instagram-beta-arm64-v8a" "bundle" "arm64-v8a" "120-640dpi"  "Android 9.0+"
+    get_apk "com.instagram.android" "instagram-beta-arm64-v8a" "bundle" "arm64-v8a" "120-640dpi"
     patch "instagram-beta-arm64-v8a" "piko"
 }
 case "$1" in

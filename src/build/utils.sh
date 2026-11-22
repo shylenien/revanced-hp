@@ -424,7 +424,15 @@ get_apk() {
 		local filtered_rows
 		filtered_rows=$(echo "$rows" | grep -iP "apkm-badge[^>]*>\s*$try_type\s*<")
 		[[ -n "$arch" ]] && filtered_rows=$(echo "$filtered_rows" | grep -i "$arch")
-		[[ -n "$minver" ]] && filtered_rows=$(echo "$filtered_rows" | grep -i "$minver")
+		if [[ -n "$minver" ]]; then
+			local minver_filtered
+			minver_filtered=$(echo "$filtered_rows" | grep -i "$minver")
+			if [[ -n "$minver_filtered" ]]; then
+				filtered_rows="$minver_filtered"
+			else
+				yellow_log "[!] Minver $minver not found in variants, falling back to any Android version"
+			fi
+		fi
 
 		if [[ -n "$dpi" ]]; then
 			local dpi_filtered

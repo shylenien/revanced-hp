@@ -89,6 +89,7 @@ jobs:
       - name: Patch apk
         id: patch-morphe-beta
         if: steps.check-gh-morphe-beta.outputs.internet_error == '0'
+        continue-on-error: true
         env:
           youtube_experimental_support: ${{ steps.experimental-check.outputs.youtube_experimental_support }}
           youtube_music_experimental_support: ${{ steps.experimental-check.outputs.youtube_music_experimental_support }}
@@ -96,7 +97,7 @@ jobs:
         run: bash src/build/morphe-beta.sh ${{ matrix.run }}
       - name: Releasing APK files
         id: release-morphe-beta
-        if: steps.check-gh-morphe-beta.outputs.internet_error == '0'
+        if: steps.check-gh-morphe-beta.outputs.internet_error == '0' && always()
         uses: ./.github/actions/release
   patch_derv:
     name: Patch DeRevanced Stable
@@ -219,12 +220,13 @@ jobs:
       - name: Patch apk
         id: patch-piko-beta
         if: steps.check-gh-piko-beta.outputs.internet_error == '0'
+        continue-on-error: true
         env:
           TDL_BACKUP: ${{ secrets.TDL_BACKUP }}
         run: bash src/build/Piko-Beta.sh ${{ matrix.run }}
       - name: Releasing APK files
         id: release-piko-beta
-        if: steps.check-gh-piko-beta.outputs.internet_error == '0'
+        if: steps.check-gh-piko-beta.outputs.internet_error == '0' && always()
         uses: ./.github/actions/release
   patch_twitter_piko_newx:
     name: Patch Twitter Piko NewX
